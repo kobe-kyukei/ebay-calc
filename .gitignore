@@ -1,0 +1,7 @@
+.env
+.env.*
+# 在庫表などの個人データを公開しないため
+*.csv
+*.tsv
+*.xlsx
+node_modules/

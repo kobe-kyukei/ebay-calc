@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="connect-src 'none'; form-action 'none'; object-src 'none'">
+<meta name="referrer" content="no-referrer">
+<title>eBay 利益計算ツール</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+<header><h1>eBay 利益計算ツール</h1><a href="usage.html">使い方</a></header>
+
+<section>
+  <h2>1. 今日の為替</h2>
+  <div class="fields">
+    <div><label for="fx">1ドル何円(毎回入力)</label><input id="fx" inputmode="decimal" autocomplete="off"></div>
+    <div><label for="target">希望利益(円)任意</label><input id="target" inputmode="numeric" autocomplete="off"></div>
+  </div>
+  <p id="fxMsg" class="msg red" role="status"></p>
+</section>
+
+<section>
+  <h2>2. カードを入れる</h2>
+  <div class="row">
+    <label class="file">在庫表のCSVを読み込む<input id="csv" type="file" accept=".csv,text/csv,text/plain"></label>
+    <button id="add" type="button">1枚だけ手で入れる</button>
+  </div>
+  <p id="csvMsg" class="msg" role="status"></p>
+  <p class="note">読み込んだ内容はこの端末の中だけに保存され、外部には送られません。</p>
+</section>
+
+<section>
+  <details id="settings"><summary>3. 設定(手数料・送料・関税)<span id="setCount"></span></summary>
+    <p class="note">数字を直したら、確かめた項目の「確認済みにする」を押してください。数字を変えると未確認に戻ります。</p>
+    <div id="setList"></div>
+    <div class="row" style="margin-top:14px"><button id="resetSet" type="button">設定を最初の値に戻す</button></div>
+  </details>
+</section>
+
+<section>
+  <h2>4. 結果 <span id="count" class="note"></span></h2>
+  <div class="fields">
+    <div><label for="q">カード名・番号で探す</label><input id="q" autocomplete="off"></div>
+    <div><label for="fv">判定で絞り込む</label><select id="fv"><option value="">すべて</option><option>eBay</option><option>メルカリ</option><option>どちらも赤字</option><option>要確認</option></select></div>
+    <div><label for="sort">並べ替え</label><select id="sort">
+      <option value="">入れた順</option><option value="profit-">eBay利益が多い順</option><option value="profit+">eBay利益が少ない順</option>
+      <option value="margin-">利益率が高い順</option><option value="min+">最低価格が安い順</option><option value="min-">最低価格が高い順</option>
+      <option value="merc-">メルカリ利益が多い順</option><option value="cost-">原価が高い順</option><option value="cost+">原価が安い順</option></select></div>
+  </div>
+  <div class="row" style="margin-top:10px">
+    <button id="again" type="button">並べ直す</button>
+    <button id="save" class="primary" type="button">結果をCSVで保存</button>
+    <button id="clear" type="button">カードを全部消す</button>
+  </div>
+  <label class="check"><input id="compact" type="checkbox">結果だけ見る(入力欄をたたむ)</label>
+  <p class="note">価格を入れている途中で動かないよう、並び順は「並べ直す」を押したときに変わります。</p>
+</section>
+<p id="provMsg" class="warn" hidden>「仮計算」の結果は、未確認の設定を使っています。「3. 設定」で数字を確かめて「確認済みにする」を押すと消えます。</p>
+<div id="list"></div>
+<noscript>このツールを使うには、ブラウザのJavaScriptを有効にしてください。</noscript>
+</main>
+<script src="calc.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
