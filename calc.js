@@ -95,6 +95,7 @@
     return Object.assign({
       id: '', src: 'manual', key: '', number: '', name: '', date: '', costRaw: '', buyRaw: null, kind: '',
       price: '', charge: '0', dest: 'US', intl: null, inc: null, mPrice: '',
+      en: null, set: null, grade: '', cert: '', draftNo: '', // 出品の下書き用
     }, o);
   }
 
@@ -244,7 +245,7 @@
       const old = before.get(k);
       if (!old) continue;
       if (old.length !== list.length) { skipped += list.length; continue; }
-      list.forEach((c, i) => { for (const f of ['id', 'kind', 'price', 'charge', 'dest', 'intl', 'inc', 'mPrice']) c[f] = old[i][f]; });
+      list.forEach((c, i) => { for (const f of ['id', 'kind', 'price', 'charge', 'dest', 'intl', 'inc', 'mPrice', 'en', 'set', 'grade', 'cert', 'draftNo']) c[f] = old[i][f]; });
     }
     return skipped;
   }

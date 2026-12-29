@@ -7,7 +7,7 @@
 <meta name="referrer" content="no-referrer">
 <title>eBay 利益計算ツール</title>
 <link rel="icon" href="data:,">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=2">
 </head>
 <body>
 <main>
@@ -53,16 +53,19 @@
   <div class="row" style="margin-top:10px">
     <button id="again" type="button">並べ直す</button>
     <button id="save" class="primary" type="button">結果をCSVで保存</button>
+    <button id="saveDraft" type="button">下書きをCSVで保存</button>
     <button id="clear" type="button">カードを全部消す</button>
   </div>
   <label class="check"><input id="compact" type="checkbox">結果だけ見る(入力欄をたたむ)</label>
+  <label class="check"><input id="openDraft" type="checkbox">出品の下書きをすべて開く</label>
   <p class="note">価格を入れている途中で動かないよう、並び順は「並べ直す」を押したときに変わります。</p>
 </section>
 <p id="provMsg" class="warn" hidden>「仮計算」の結果は、未確認の設定を使っています。「3. 設定」で数字を確かめて「確認済みにする」を押すと消えます。</p>
 <div id="list"></div>
 <noscript>このツールを使うには、ブラウザのJavaScriptを有効にしてください。</noscript>
 </main>
-<script src="calc.js"></script>
-<script src="app.js"></script>
+<script src="calc.js?v=2"></script>
+<script src="draft.js?v=2"></script>
+<script src="app.js?v=2"></script>
 </body>
 </html>

@@ -38,5 +38,9 @@ table{border-collapse:collapse;width:100%;font-size:.9rem}td{padding:4px 0;borde
 .set label{font-size:.95rem;color:var(--ink)}
 .compact .edit,.compact .item details{display:none}.compact .item{margin:8px 0;padding:10px 14px}.compact .nums{border-bottom:0;margin-bottom:0;padding-bottom:0}
 .item .warn{padding:6px 12px}
+.stop{background:#fde8ea;color:var(--red);border:1px solid var(--red);border-radius:8px;padding:8px 12px;margin:10px 0;font-weight:700}
+.draft textarea{width:100%;font:inherit;font-size:16px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:#f8fafb;color:var(--ink);resize:vertical;display:block}
+.draft .out{margin-top:12px}.draft .out .row{margin-top:8px;align-items:center}.draft .prices{display:flex;gap:6px 20px;flex-wrap:wrap;margin:10px 0}
+.hint{font-size:.82rem;color:var(--sub);display:flex;gap:4px 8px;align-items:center;flex-wrap:wrap;margin:6px 0}
 [hidden]{display:none!important}
 @media(min-width:800px){.nums{grid-template-columns:repeat(6,1fr)}.sets{display:grid;grid-template-columns:1fr 1fr;gap:0 32px}}
